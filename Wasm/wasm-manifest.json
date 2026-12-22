@@ -1,13 +1,14 @@
 [
   {"path": "/Engine/Config/StagedBuild_WorkflowImageGen.ini", "url": "Engine/Config/StagedBuild_WorkflowImageGen.ini", "size": 3, "sha1": "57218c316b6921e2cd61027a2387edc31a2d9471"},
   {"path": "/Engine/Content/Renderer/TessellationTable.bin", "url": "Engine/Content/Renderer/TessellationTable.bin", "size": 259568, "sha1": "3a3402ca2d3531ab8352c818ea1181288bd78c72"},
-  {"path": "/WorkflowImageGen/Content/Paks/pakchunk0-Wasm.pak", "url": "WorkflowImageGen/Content/Paks/pakchunk0-Wasm.pak", "size": 63488248, "sha1": "2be827afd95d14d7062555eef5b1cbc14a6b1cb3"},
-  {"path": "/WorkflowImageGen/Content/Paks/pakchunk0_s1-Wasm.pak", "url": "WorkflowImageGen/Content/Paks/pakchunk0_s1-Wasm.pak", "size": 54250853, "sha1": "87335c6b7132217514886efd1f48d4ab105698d6"},
-  {"path": "/WorkflowImageGen/Content/Paks/pakchunk0_s2-Wasm.pak", "url": "WorkflowImageGen/Content/Paks/pakchunk0_s2-Wasm.pak", "size": 61162396, "sha1": "6cfc7f7d37525206d0359ea37cf12728a0808b69"},
-  {"path": "/WorkflowImageGen/Content/Paks/pakchunk0_s3-Wasm.pak", "url": "WorkflowImageGen/Content/Paks/pakchunk0_s3-Wasm.pak", "size": 68421207, "sha1": "e3b45c9ce1d00e70447dbf1282088af32100b382"},
-  {"path": "/WorkflowImageGen/Content/Paks/pakchunk0_s4-Wasm.pak", "url": "WorkflowImageGen/Content/Paks/pakchunk0_s4-Wasm.pak", "size": 81876832, "sha1": "881ad7621f84094ca9bcdc5adcf256d425d6747a"},
-  {"path": "/WorkflowImageGen/Content/Paks/pakchunk0_s5-Wasm.pak", "url": "WorkflowImageGen/Content/Paks/pakchunk0_s5-Wasm.pak", "size": 60134925, "sha1": "2861b702f709b22b38279287fed28444fd4ab65a"},
+  {"path": "/WorkflowImageGen/Content/Paks/pakchunk0-Wasm.pak", "url": "WorkflowImageGen/Content/Paks/pakchunk0-Wasm.pak", "size": 65544676, "sha1": "d22b6d4f7ee2bf275e82d3b21530be67e9373758"},
+  {"path": "/WorkflowImageGen/Content/Paks/pakchunk0_s1-Wasm.pak", "url": "WorkflowImageGen/Content/Paks/pakchunk0_s1-Wasm.pak", "size": 64997461, "sha1": "f08ad6e26fbfd973dcb2d9cf9ffac00f7373feac"},
+  {"path": "/WorkflowImageGen/Content/Paks/pakchunk0_s2-Wasm.pak", "url": "WorkflowImageGen/Content/Paks/pakchunk0_s2-Wasm.pak", "size": 53778037, "sha1": "b0d141e614a9d6540a8328eb89e4bc894d5bd5fc"},
+  {"path": "/WorkflowImageGen/Content/Paks/pakchunk0_s3-Wasm.pak", "url": "WorkflowImageGen/Content/Paks/pakchunk0_s3-Wasm.pak", "size": 44270555, "sha1": "5dba1039c056cf3cd4f3c4db83f97f6615de9798"},
+  {"path": "/WorkflowImageGen/Content/Paks/pakchunk0_s4-Wasm.pak", "url": "WorkflowImageGen/Content/Paks/pakchunk0_s4-Wasm.pak", "size": 89317421, "sha1": "cbab906ad3ba417012d72941a68becc0ee4827a4"},
+  {"path": "/WorkflowImageGen/Content/Paks/pakchunk0_s5-Wasm.pak", "url": "WorkflowImageGen/Content/Paks/pakchunk0_s5-Wasm.pak", "size": 94553594, "sha1": "818a168d415b26bbb5a96069ea18527042bfbad8"},
+  {"path": "/WorkflowImageGen/Content/Paks/pakchunk0_s6-Wasm.pak", "url": "WorkflowImageGen/Content/Paks/pakchunk0_s6-Wasm.pak", "size": 4285050, "sha1": "822a9b1417b3d74f0e6ebaa36f82e9f31d3ab39a"},
   {"path": "/WorkflowImageGen/Content/Paks/pakchunk99-Wasm.pak", "url": "WorkflowImageGen/Content/Paks/pakchunk99-Wasm.pak", "size": 2339159, "sha1": "3d3d59cda3f7e55409903478f0836d3833603be8", "late": true},
-  {"path": "/WorkflowImageGen/Content/TierPaks/deferred/Paks/pakchunk97-Wasm.pak", "url": "WorkflowImageGen/Content/TierPaks/deferred/Paks/pakchunk97-Wasm.pak", "size": 7841432, "sha1": "a7c8301d85222d6f977e6ad93960f2f4981dcf96", "tier": "deferred"},
-  {"path": "/WorkflowImageGen/Content/TierPaks/forward/Paks/pakchunk98-Wasm.pak", "url": "WorkflowImageGen/Content/TierPaks/forward/Paks/pakchunk98-Wasm.pak", "size": 8336190, "sha1": "52a7018ff3bf6cfc3157ca85e627b8cd066fce3e", "tier": "forward"}
+  {"path": "/WorkflowImageGen/Content/TierPaks/deferred/Paks/pakchunk97-Wasm.pak", "url": "WorkflowImageGen/Content/TierPaks/deferred/Paks/pakchunk97-Wasm.pak", "size": 7887622, "sha1": "1c109d28faf52e3ff376ec08655007a9fc329eb3", "tier": "deferred"},
+  {"path": "/WorkflowImageGen/Content/TierPaks/forward/Paks/pakchunk98-Wasm.pak", "url": "WorkflowImageGen/Content/TierPaks/forward/Paks/pakchunk98-Wasm.pak", "size": 8444644, "sha1": "2f81f74b0305dffaf512b7ef6bc8e7362bc97345", "tier": "forward"}
 ]

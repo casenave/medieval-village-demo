@@ -1,0 +1,78 @@
+name: Deploy WASM to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Brotli
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y brotli
+
+      - name: Restore missing uncompressed files
+        run: |
+          find Wasm -type f -name '*.br' -print0 |
+          while IFS= read -r -d '' file; do
+            target="${file%.br}"
+            if [ ! -f "$target" ]; then
+              brotli -d "$file" -o "$target"
+            fi
+          done
+
+      - name: Verify manifest
+        run: |
+          python3 - <<'PY'
+          import json
+          import hashlib
+          from pathlib import Path
+
+          root = Path("Wasm")
+          manifest = json.loads(
+              (root / "wasm-manifest.json").read_text()
+          )
+
+          for entry in manifest:
+              path = root / entry["url"]
+              assert path.is_file(), f"Missing: {path}"
+              data = path.read_bytes()
+              assert len(data) == entry["size"], f"Size mismatch: {path}"
+              assert hashlib.sha1(data).hexdigest() == entry["sha1"], f"Hash mismatch: {path}"
+              print(f"OK: {path}")
+          PY
+
+      - name: Enable service worker isolation
+        run: |
+          sed -i 's/name="ue-sw-isolation" content="0"/name="ue-sw-isolation" content="1"/' Wasm/index.html
+          brotli -f Wasm/index.html -o Wasm/index.html.br
+          touch Wasm/.nojekyll
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: Wasm
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

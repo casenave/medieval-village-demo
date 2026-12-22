@@ -1,4 +1,4 @@
-/Wasm/
+*.wasm
 /*.zip
 /*.tar
 /*.tar.gz

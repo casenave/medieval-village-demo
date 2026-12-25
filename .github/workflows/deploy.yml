@@ -40,25 +40,98 @@ jobs:
             fi
           done
 
-      - name: Verify manifest
+      - name: Verify repository file size limit
         run: |
           python3 - <<'PY'
-          import json
+          import subprocess
+          from pathlib import Path
+
+          limit = 100 * 1024 * 1024
+          tracked = subprocess.check_output(["git", "ls-files", "-z"]).split(b"\0")
+          oversized = []
+          for raw in tracked:
+              if not raw:
+                  continue
+              path = Path(raw.decode("utf-8"))
+              if path.is_file() and path.stat().st_size >= limit:
+                  oversized.append(f"{path}: {path.stat().st_size} bytes")
+          assert not oversized, "GitHub 100 MiB per-file limit exceeded: " + ", ".join(oversized)
+          print(f"OK: {sum(1 for raw in tracked if raw)} tracked files below 100 MiB")
+          PY
+
+      - name: Verify manifest and split parts
+        run: |
+          python3 - <<'PY'
           import hashlib
+          import json
           from pathlib import Path
 
           root = Path("Wasm")
-          manifest = json.loads(
-              (root / "wasm-manifest.json").read_text()
-          )
+
+          def sha1_stream(paths):
+              digest = hashlib.sha1()
+              total = 0
+              for path in paths:
+                  with path.open("rb") as handle:
+                      for block in iter(lambda: handle.read(1 << 20), b""):
+                          digest.update(block)
+                          total += len(block)
+              return total, digest.hexdigest()
+
+          manifest = json.loads((root / "wasm-manifest.json").read_text(encoding="utf-8"))
+          cache_list = json.loads((root / "wasm-cache.json").read_text(encoding="utf-8"))
+          assert isinstance(manifest, list) and isinstance(cache_list, list)
+          cache = {
+              entry["url"]: entry
+              for entry in cache_list
+              if isinstance(entry, dict) and isinstance(entry.get("url"), str)
+          }
 
           for entry in manifest:
-              path = root / entry["url"]
-              assert path.is_file(), f"Missing: {path}"
-              data = path.read_bytes()
-              assert len(data) == entry["size"], f"Size mismatch: {path}"
-              assert hashlib.sha1(data).hexdigest() == entry["sha1"], f"Hash mismatch: {path}"
-              print(f"OK: {path}")
+              url = entry["url"]
+              path = root / url
+              cached = cache.get(url)
+              if path.is_file():
+                  size, digest = sha1_stream([path])
+              elif cached and isinstance(cached.get("parts"), list) and cached["parts"]:
+                  part_paths = []
+                  for index, part in enumerate(cached["parts"]):
+                      assert isinstance(part, dict) and isinstance(part.get("url"), str), f"Bad part {index}: {url}"
+                      part_path = root / part["url"]
+                      assert part_path.is_file(), f"Missing part: {part['url']}"
+                      part_paths.append(part_path)
+                  size, digest = sha1_stream(part_paths)
+              else:
+                  raise AssertionError(f"Missing: {path}")
+              assert size == entry["size"], f"Size mismatch: {url}"
+              assert digest == entry["sha1"], f"Hash mismatch: {url}"
+              print(f"OK: {url} ({size} bytes)")
+
+          for entry in cache_list:
+              url = entry["url"]
+              path = root / url
+              if isinstance(entry.get("parts"), list) and entry["parts"]:
+                  part_paths = []
+                  for index, part in enumerate(entry["parts"]):
+                      assert isinstance(part, dict) and isinstance(part.get("url"), str), f"Bad part {index}: {url}"
+                      part_path = root / part["url"]
+                      assert part_path.is_file(), f"Missing part: {part['url']}"
+                      size, digest = sha1_stream([part_path])
+                      if isinstance(part.get("size"), int):
+                          assert size == part["size"], f"Part size mismatch: {part['url']}"
+                      assert digest == part["sha1"], f"Part hash mismatch: {part['url']}"
+                      part_paths.append(part_path)
+                  size, digest = sha1_stream(part_paths)
+              else:
+                  assert path.is_file(), f"Missing cached file: {url}"
+                  size, digest = sha1_stream([path])
+              assert size == entry["size"], f"Cache size mismatch: {url}"
+              assert digest == entry["sha1"], f"Cache hash mismatch: {url}"
+              if entry.get("br"):
+                  sibling = root / (url + ".br")
+                  assert sibling.is_file() and sibling.stat().st_size == entry["br"], f"Brotli sibling mismatch: {url}"
+
+          print("OK: all manifest, cache, parts and Brotli sizes verified")
           PY
 
       - name: Enable service worker isolation

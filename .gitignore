@@ -2,3 +2,5 @@
 /*.zip
 /*.tar
 /*.tar.gz
+# Split IoStore container served from wasm-cache.json "parts" (keeps every Git file under 100 MiB)
+Wasm/PCGBenchmark/Content/Paks/pakchunk0-Wasm.ucas

@@ -1,1 +1,1 @@
--project="../../../WorkflowImageGen/WorkflowImageGen.uproject"
+-project="../../../PCGBenchmark/PCGBenchmark.uproject"
